@@ -1,6 +1,8 @@
 # J.A.R.V.I.S. — personal assistant starter
 
-A mobile-friendly, voice-enabled web chat prototype inspired by the fictional Iron Man assistant. It runs as a small Node.js service and calls an OpenAI-compatible chat-completions API from the server, so provider credentials are not exposed to the browser. Voice input uses the browser Web Speech API; replies can be read aloud by browser text-to-speech.
+J.A.R.V.I.S. includes a Node.js assistant server, a mobile-friendly web/PWA client, and a separate native Android client in [`android/`](android/). The Android project is a native app (not a WebView wrapper) that connects over private Tailscale HTTPS to the Oracle-hosted assistant. See [`android/README.md`](android/README.md) for Android Studio setup.
+
+The server calls an OpenAI-compatible chat-completions endpoint, so it can use a local Ollama model without a provider API key. Voice chat uses speech recognition and text-to-speech available on the client device.
 
 ## Run locally
 
