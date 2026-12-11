@@ -1,0 +1,8 @@
+{
+  "name": "jarvis-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private, voice-enabled personal assistant starter for your own server",
+  "scripts": {"start": "node server.mjs"},
+  "engines": {"node": ">=18"}
+}
