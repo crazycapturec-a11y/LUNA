@@ -9,7 +9,7 @@ const host = process.env.HOST || "0.0.0.0";
 const apiKey = process.env.AI_API_KEY;
 const apiUrl = process.env.AI_API_URL || "https://api.openai.com/v1/chat/completions";
 const model = process.env.AI_MODEL || "gpt-4o-mini";
-const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml" };
+const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json; charset=utf-8" };
 const server = http.createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");
@@ -19,7 +19,7 @@ const server = http.createServer(async (req, res) => {
     try {
       const { messages } = JSON.parse(raw);
       if (!Array.isArray(messages) || messages.length === 0 || messages.length > 30) throw new Error("Invalid conversation");
-      const response = await fetch(apiUrl, { method: "POST", headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "system", content: "You are JARVIS, a helpful, composed personal AI assistant inspired by the fictional Iron Man assistant. Be clear, capable, and honest about what you can and cannot do. Never claim to control devices or perform actions unless a tool explicitly confirms it." }, ...messages] }), signal: AbortSignal.timeout(60000) });
+      const response = await fetch(apiUrl, { method: "POST", headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "system", content: "You are JARVIS, a helpful, composed personal AI assistant inspired by the fictional Iron Man assistant. Be clear, capable, and honest about what you can and cannot do. Reply in the same language the user uses, including Tamil or Tanglish when appropriate. Never claim to control devices or perform actions unless a tool explicitly confirms it." }, ...messages] }), signal: AbortSignal.timeout(60000) });
       const data = await response.json();
       if (!response.ok) throw new Error(data?.error?.message || `AI provider returned ${response.status}`);
       res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ reply: data.choices?.[0]?.message?.content || "I couldn't form a response." }));
